@@ -9,14 +9,38 @@
         :root { --bg: #020617; --card: #0f172a; --blue: #3b82f6; --text: #f1f5f9; }
         body { background: var(--bg); color: var(--text); margin: 0; font-family: sans-serif; overflow-x: hidden; }
         .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Navigation */
         nav { background: rgba(15, 23, 42, 0.9); padding: 15px 0; border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); }
         .nav-content { display: flex; justify-content: space-between; align-items: center; }
         .nav-links a { color: white; text-decoration: none; margin-left: 20px; font-size: 0.9rem; font-weight: bold; }
-        .hero { text-align: center; padding: 80px 0; }
-        .hero h1 { font-size: 3rem; margin: 10px 0; letter-spacing: -2px; }
-        .btn { background: var(--blue); color: white; padding: 12px 25px; border-radius: 30px; text-decoration: none; font-weight: bold; display: inline-block; margin-top: 20px; }
-        .image-placeholder { width: 100%; max-width: 600px; height: 300px; background: #1e293b; border: 2px dashed #334155; margin: 40px auto; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: #475569; }
-        @media (max-width: 768px) { .hero h1 { font-size: 2.2rem; } .nav-links { display: none; } }
+        
+        /* Hero Section */
+        .hero { text-align: center; padding: 60px 0; }
+        .hero h1 { font-size: 3.5rem; margin: 10px 0; letter-spacing: -2px; font-weight: 800; }
+        .btn { background: var(--blue); color: white; padding: 12px 30px; border-radius: 30px; text-decoration: none; font-weight: bold; display: inline-block; margin-top: 20px; transition: 0.3s; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3); }
+
+        /* FIXED IMAGE CONTAINER - No Gaps */
+        .hero-image-wrap { 
+            width: 100%; 
+            max-width: 800px; 
+            margin: 40px auto; 
+            border-radius: 24px; 
+            overflow: hidden; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid #1e293b;
+        }
+        .hero-image-wrap img { 
+            width: 100%; 
+            height: auto; 
+            display: block; 
+        }
+
+        @media (max-width: 768px) { 
+            .hero h1 { font-size: 2.5rem; } 
+            .nav-links { display: none; } 
+        }
     </style>
 </head>
 <body>
@@ -29,22 +53,28 @@
                 <a href="services.html">Services</a>
                 <a href="contact.html">Contact</a>
             </div>
-            <a href="contact.html" class="nav-btn" style="background:var(--blue); color:white; padding:8px 15px; border-radius:20px; text-decoration:none; font-size:0.8rem; font-weight:bold;">SUPPORT</a>
+            <a href="contact.html" style="background:var(--blue); color:white; padding:8px 18px; border-radius:20px; text-decoration:none; font-size:0.8rem; font-weight:bold;">SUPPORT</a>
         </div>
     </nav>
 
     <div class="container hero">
-        <div style="color:var(--blue); font-weight:bold; letter-spacing:2px;">13+ YEARS EXPERIENCE</div>
+        <div style="color:var(--blue); font-weight:bold; letter-spacing:2px; font-size: 0.8rem;">13+ YEARS EXPERIENCE</div>
         <h1>Senior DevOps Architect</h1>
-        <p style="color:#94a3b8; font-size:1.2rem; max-width:700px; margin:auto;">Specializing in High-Scale infrastructure for Healthcare and Ecommerce domains.</p>
+        <p style="color:#94a3b8; font-size:1.2rem; max-width:700px; margin:auto; line-height: 1.6;">
+            Specializing in High-Scale infrastructure for <span style="color:white">Healthcare</span> and <span style="color:white">Ecommerce</span> domains.
+        </p>
         
-        <!-- PLACE YOUR HERO IMAGE HERE -->
-        <div class="image-placeholder">
-            <img src="your-hero-image.jpg" alt="DevOps Architecture" style="width:100%; height:100%; object-fit:cover; border-radius:20px; display:none;" onload="this.style.display='block'; this.parentNode.style.background='none';">
-            <span>[ Hero Image: DevOps Dashboard ]</span>
+        <!-- UPDATED IMAGE SECTION (No Gaps) -->
+        <div class="hero-image-wrap">
+            <!-- Ensure your image file name is correct here -->
+            <img src="images/shaik-dashboard.jpg" alt="DevOps Architecture Dashboard">
         </div>
 
-        <a href="services.html" class="btn">View My Expertise</a>
+        <a href="services.html" class="btn text-sm">View My Expertise</a>
     </div>
+
+    <footer style="padding: 40px 0; text-align: center; color: #475569; font-size: 0.8rem; border-top: 1px solid #1e293b;">
+        &copy; 2024 Shaik.info | Enterprise Solutions
+    </footer>
 </body>
 </html>
