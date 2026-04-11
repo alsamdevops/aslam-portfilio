@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Shaik | Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --bg: #020617; --card: #0f172a; --blue: #3b82f6; --text: #f1f5f9; }
+        body { background: var(--bg); color: var(--text); margin: 0; font-family: sans-serif; overflow-x: hidden; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        nav { background: rgba(15, 23, 42, 0.9); padding: 15px 0; border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .nav-links a { color: white; text-decoration: none; margin-left: 20px; font-size: 0.9rem; font-weight: bold; }
+        .hero { text-align: center; padding: 80px 0; }
+        .hero h1 { font-size: 3rem; margin: 10px 0; letter-spacing: -2px; }
+        .btn { background: var(--blue); color: white; padding: 12px 25px; border-radius: 30px; text-decoration: none; font-weight: bold; display: inline-block; margin-top: 20px; }
+        .image-placeholder { width: 100%; max-width: 600px; height: 300px; background: #1e293b; border: 2px dashed #334155; margin: 40px auto; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: #475569; }
+        @media (max-width: 768px) { .hero h1 { font-size: 2.2rem; } .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container nav-content">
+            <a href="index.html" style="color:var(--blue); font-weight:900; text-decoration:none; font-size:1.5rem;">SHAIK</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <a href="contact.html" class="nav-btn" style="background:var(--blue); color:white; padding:8px 15px; border-radius:20px; text-decoration:none; font-size:0.8rem; font-weight:bold;">SUPPORT</a>
+        </div>
+    </nav>
+
+    <div class="container hero">
+        <div style="color:var(--blue); font-weight:bold; letter-spacing:2px;">13+ YEARS EXPERIENCE</div>
+        <h1>Senior DevOps Architect</h1>
+        <p style="color:#94a3b8; font-size:1.2rem; max-width:700px; margin:auto;">Specializing in High-Scale infrastructure for Healthcare and Ecommerce domains.</p>
+        
+        <!-- PLACE YOUR HERO IMAGE HERE -->
+        <div class="image-placeholder">
+            <img src="your-hero-image.jpg" alt="DevOps Architecture" style="width:100%; height:100%; object-fit:cover; border-radius:20px; display:none;" onload="this.style.display='block'; this.parentNode.style.background='none';">
+            <span>[ Hero Image: DevOps Dashboard ]</span>
+        </div>
+
+        <a href="services.html" class="btn">View My Expertise</a>
+    </div>
+</body>
+</html>
