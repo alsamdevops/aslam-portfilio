@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Contact | Shaik.info</title>
+    <style>
+        :root { --bg: #020617; --card: #0f172a; --blue: #3b82f6; --text: #f1f5f9; }
+        body { background: var(--bg); color: var(--text); margin: 0; font-family: sans-serif; }
+        .container { max-width: 600px; margin: 60px auto; padding: 20px; }
+        .form-box { background: var(--card); padding: 40px; border-radius: 24px; border: 1px solid #1e293b; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        h1 { font-size: 2.5rem; margin-bottom: 10px; text-align: center; }
+        input, textarea { width: 100%; padding: 16px; background: #020617; border: 1px solid #1e293b; color: white; border-radius: 12px; margin-bottom: 20px; font-size: 1rem; }
+        input:focus { border-color: var(--blue); outline: none; }
+        button { width: 100%; padding: 18px; background: var(--blue); color: white; border: none; border-radius: 12px; font-weight: bold; font-size: 1rem; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #2563eb; transform: translateY(-2px); }
+        .nav-back { text-decoration: none; color: var(--blue); font-weight: bold; display: block; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" class="nav-back">← BACK TO HOME</a>
+        
+        <h1>Let's Connect</h1>
+        <p style="text-align:center; color:#94a3b8; margin-bottom:40px;">Messages are encrypted and sent directly to my private Gmail.</p>
+
+        <div class="form-box">
+            <!-- POST to your Google Script URL -->
+            <form action="YOUR_GOOGLE_SCRIPT_URL" method="POST">
+                
+                <!-- THE SECRET SECURITY KEY -->
+                <input type="hidden" name="key" value="Shaik_Secure_2024_Key">
+
+                <label style="display:block; margin-bottom:8px; font-size:0.8rem; color:#94a3b8;">FULL NAME *</label>
+                <input type="text" name="name" placeholder="Shaik ..." required>
+
+                <label style="display:block; margin-bottom:8px; font-size:0.8rem; color:#94a3b8;">EMAIL ADDRESS *</label>
+                <input type="email" name="email" placeholder="example@gmail.com" required>
+
+                <label style="display:block; margin-bottom:8px; font-size:0.8rem; color:#94a3b8;">MOBILE NUMBER *</label>
+                <input type="tel" name="phone" placeholder="+91 ..." required>
+
+                <label style="display:block; margin-bottom:8px; font-size:0.8rem; color:#94a3b8;">PROJECT DESCRIPTION</label>
+                <textarea name="message" placeholder="How can I help with your DevOps infrastructure?" rows="5"></textarea>
+
+                <button type="submit">SEND SECURE MESSAGE</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
