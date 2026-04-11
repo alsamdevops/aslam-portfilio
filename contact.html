@@ -7,124 +7,134 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        :root {
-            --bg: #020617;
-            --card: #0f172a;
-            --blue: #2563eb;
-            --text-main: #f1f5f9;
-            --text-dim: #94a3b8;
-        }
-
+        :root { --bg: #020617; --card: #0f172a; --blue: #2563eb; --text: #f1f5f9; --dim: #94a3b8; }
         * { box-sizing: border-box; }
-        body { 
-            background-color: var(--bg); 
-            color: var(--text-main); 
-            margin: 0; font-family: sans-serif; 
-            overflow-x: hidden;
-        }
-
-        .container { width: 100%; max-width: 600px; margin: 0 auto; padding: 40px 20px; }
-
-        /* HEADER */
-        nav { background: #0f172a; padding: 15px 0; border-bottom: 1px solid #1e293b; position: sticky; top: 0; }
+        body { background: var(--bg); color: var(--text); margin: 0; font-family: sans-serif; overflow-x: hidden; }
+        
+        /* Nav */
+        nav { background: var(--card); padding: 15px 0; border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 1000; }
         .nav-content { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-        
-        /* FORM STYLING */
-        .box { background: var(--card); padding: 35px; border-radius: 24px; border: 1px solid #1e293b; }
-        input, textarea { 
-            width: 100%; background: #020617; border: 1px solid #334155; 
-            padding: 15px; border-radius: 12px; color: white; margin-bottom: 15px; font-size: 1rem;
-        }
-        input:focus { border-color: var(--blue); outline: none; }
-        
-        .btn { 
-            width: 100%; background: var(--blue); color: white; border: none; 
-            padding: 16px; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 1rem;
-        }
 
-        /* SUCCESS SECTION (Hidden by default) */
+        /* Layout Grid */
+        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr; gap: 40px; }
+        @media (min-width: 768px) { .container { grid-template-columns: 1fr 1.2fr; align-items: start; } }
+
+        /* Details Side */
+        .info-side h2 { font-size: 2.5rem; margin-top: 0; color: white; }
+        .contact-item { display: flex; align-items: center; gap: 15px; background: var(--card); padding: 20px; border-radius: 16px; margin-bottom: 15px; text-decoration: none; color: white; border: 1px solid #1e293b; }
+        .contact-item i { color: var(--blue); font-size: 1.2rem; }
+        .contact-item b { display: block; font-size: 1rem; }
+        .contact-item small { color: var(--dim); font-weight: bold; font-size: 0.7rem; }
+
+        /* Form Side */
+        .form-box { background: var(--card); padding: 35px; border-radius: 24px; border: 1px solid #1e293b; position: relative; }
+        input, textarea { width: 100%; background: #020617; border: 1px solid #334155; padding: 15px; border-radius: 12px; color: white; margin-bottom: 15px; font-size: 1rem; }
+        .btn { width: 100%; background: var(--blue); color: white; border: none; padding: 18px; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 1rem; }
+        
+        /* Success View */
         #success-section { display: none; text-align: center; padding: 40px 0; }
-        .check-mark { font-size: 5rem; color: #22c55e; margin-bottom: 20px; }
-        .home-btn { 
-            display: inline-block; background: var(--blue); color: white; 
-            padding: 15px 40px; border-radius: 12px; text-decoration: none; font-weight: bold; margin-top: 25px;
-        }
+        .check { font-size: 5rem; color: #22c55e; margin-bottom: 20px; }
+        .home-btn { display: inline-block; background: var(--blue); color: white; padding: 15px 40px; border-radius: 12px; text-decoration: none; font-weight: bold; margin-top: 20px; }
     </style>
 </head>
 <body>
 
     <nav>
         <div class="nav-content">
-            <a href="index.html" style="color:var(--blue); font-weight:900; text-decoration:none; font-size:1.2rem;">SHAIK.INFO</a>
-            <a href="index.html" style="color:white; text-decoration:none; font-size:0.8rem; font-weight:bold;">← HOME</a>
+            <a href="index.html" style="color:var(--blue); font-weight:900; text-decoration:none; font-size:1.4rem;">SHAIK.INFO</a>
+            <a href="index.html" style="color:white; text-decoration:none; font-size:0.8rem; font-weight:bold;">← BACK TO HOME</a>
         </div>
     </nav>
 
     <div class="container">
         
-        <!-- FORM SECTION -->
-        <div id="form-section" class="box">
-            <h2 style="margin:0 0 10px 0;">Let's Talk Infrastructure</h2>
-            <p style="color: var(--text-dim); margin-bottom: 30px;">Direct support for Healthcare & Ecommerce projects.</p>
+        <!-- LEFT: SHAIK'S DETAILS -->
+        <div class="info-side">
+            <h2>Let's Talk Infrastructure.</h2>
+            <p style="color:var(--dim); margin-bottom: 30px;">Reach out directly for urgent DevOps support or enterprise cloud consultations.</p>
             
-            <form id="contact-form">
-                <!-- Secret Security Key -->
-                <input type="hidden" name="key" value="Shaik_Secure_2024_Key">
+            <a href="mailto:contactaslamsir@gmail.com" class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <small>EMAIL ME</small>
+                    <b>contactaslamsir@gmail.com</b>
+                </div>
+            </a>
 
-                <input type="text" name="name" placeholder="Full Name *" required>
-                <input type="email" name="email" placeholder="Email ID *" required>
-                <input type="tel" name="phone" placeholder="Mobile Number *" required>
-                <textarea name="message" placeholder="How can I help you?" rows="4" required></textarea>
-                
-                <button type="submit" id="submit-btn" class="btn">SUBMIT ENQUIRY</button>
-            </form>
-            <p id="loading-txt" style="display:none; text-align:center; color:var(--blue); margin-top:15px;">Sending to Shaik's Gmail... Please wait...</p>
+            <a href="tel:+917997533193" class="contact-item">
+                <i class="fas fa-phone"></i>
+                <div>
+                    <small>CALL / WHATSAPP</small>
+                    <b>+91 79975 33193</b>
+                </div>
+            </a>
+
+            <a href="https://linkedin.com/in/aslamdevops" target="_blank" class="contact-item">
+                <i class="fab fa-linkedin-in"></i>
+                <div>
+                    <small>LINKEDIN</small>
+                    <b>linkedin.com/in/aslamdevops</b>
+                </div>
+            </a>
         </div>
 
-        <!-- SUCCESS SECTION -->
-        <div id="success-section" class="box">
-            <div class="check-mark">✓</div>
-            <h2 style="margin:0;">Enquiry Submitted!</h2>
-            <p style="color: var(--text-dim); margin-top:10px;">Thank you. Shaik will review your request and get back to you shortly.</p>
-            <a href="index.html" class="home-btn">GO TO HOME PAGE</a>
-        </div>
+        <!-- RIGHT: CONTACT FORM & SUCCESS VIEW -->
+        <div class="form-side">
+            
+            <!-- THE FORM -->
+            <div id="form-section" class="form-box">
+                <h3 style="margin-top:0;">Send an Inquiry</h3>
+                <form id="shaik-form">
+                    <input type="hidden" name="key" value="Shaik_Secure_2024_Key">
+                    <input type="text" name="name" placeholder="Full Name *" required>
+                    <input type="email" name="email" placeholder="Email Address *" required>
+                    <input type="tel" name="phone" placeholder="Mobile Number *" required>
+                    <textarea name="message" placeholder="How can I help you?" rows="4" required></textarea>
+                    <button type="submit" id="submit-btn" class="btn">SUBMIT ENQUIRY</button>
+                </form>
+                <p id="loading-txt" style="display:none; text-align:center; color:var(--blue); margin-top:15px; font-weight:bold;">Sending Message... Please wait...</p>
+            </div>
 
+            <!-- SUCCESS VIEW (Hidden) -->
+            <div id="success-section" class="form-box">
+                <div class="check">✓</div>
+                <h2 style="margin:0;">Submitted!</h2>
+                <p style="color: var(--dim); margin-top:10px;">Thank you. Your message was sent to Shaik's private Gmail. I will respond shortly.</p>
+                <a href="index.html" class="home-btn">GO TO HOME</a>
+            </div>
+
+        </div>
     </div>
 
-    <footer style="text-align:center; padding:40px; color:var(--text-dim); font-size:0.8rem;">
-        &copy; 2024 Shaik.info | Enterprise DevOps Specialist
-    </footer>
-
-    <!-- JAVASCRIPT LOGIC -->
+    <!-- SUBMISSION LOGIC -->
     <script>
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbyDfXGIIaUjmnTez7lTYaItkFlIKaNIU6eosibmmVwq7gjZcU2yfEWI_qjQZ3IVxcvPXQ/exec'; // <--- PASTE YOUR DEPLOYED URL HERE
-        const form = document.getElementById('contact-form');
-        const formSection = document.getElementById('form-section');
-        const successSection = document.getElementById('success-section');
-        const btn = document.getElementById('submit-btn');
-        const loading = document.getElementById('loading-txt');
+        // 1. YOUR GOOGLE SCRIPT URL
+        var scriptURL = 'PASTE_YOUR_NEW_EXEC_URL_HERE'; 
 
-        form.addEventListener('submit', e => {
+        var form = document.getElementById('shaik-form');
+        var formSection = document.getElementById('form-section');
+        var successSection = document.getElementById('success-section');
+        var btn = document.getElementById('submit-btn');
+
+        form.onsubmit = function(e) {
             e.preventDefault();
-            
-            // UI Changes while sending
             btn.disabled = true;
             btn.innerHTML = "Sending...";
-            loading.style.display = "block";
+            document.getElementById('loading-txt').style.display = 'block';
 
-            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
-                .then(response => {
-                    // Hide Form, Show Success
+            var xhr = new XMLHttpRequest();
+            xhr.open("POST", scriptURL, true);
+            
+            xhr.onreadystatechange = function() {
+                // If it's done (readyState 4), we show the success view.
+                if (xhr.readyState === 4) {
                     formSection.style.display = 'none';
                     successSection.style.display = 'block';
-                })
-                .catch(error => {
-                    alert("Technical error. Please email contactaslamsir@gmail.com directly.");
-                    btn.disabled = false;
-                    btn.innerHTML = "SUBMIT ENQUIRY";
-                    loading.style.display = "none";
-                });
-        });
+                    window.scrollTo(0,0);
+                }
+            };
+            xhr.send(new FormData(form));
+        };
     </script>
 
 </body>
